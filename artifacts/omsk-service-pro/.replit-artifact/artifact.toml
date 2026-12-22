@@ -1,0 +1,45 @@
+kind = "web"
+previewPath = "/omsk-service-pro/"
+title = "ОмскСервис Про"
+description = "Мультиотраслевая CRM, диспетчерская, клиентская витрина и трекер заказов для клининга, доставки воды, ремонта окон и грузоперевозок в Омске."
+version = "1.0.0"
+id = "artifacts/omsk-service-pro"
+router = "path"
+
+[[services]]
+name = "web"
+paths = ["/omsk-service-pro/"]
+localPort = 20893
+
+[services.development]
+run = "pnpm --filter @workspace/omsk-service-pro run dev"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/omsk-service-pro", "run", "build"]
+serve = "static"
+publicDir = "artifacts/omsk-service-pro/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20893"
+BASE_PATH = "/omsk-service-pro/"
+
+[[services]]
+name = "api"
+paths = ["/api/omskservice"]
+localPort = 20894
+
+[services.development]
+run = "cd backend && python -m uvicorn app.main:app --host 0.0.0.0 --port 20894 --no-access-log"
+
+[services.env]
+PORT = "20894"
+APP_ENV = "development"
+APP_BASE_PATH = "/omsk-service-pro/"
+OSP_INIT_DB = "true"
+OSP_SEED_DEMO = "true"
+OSP_DEMO_ENABLED = "true"
+OSP_SHOW_DEMO_PASSWORD = "true"

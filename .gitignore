@@ -1,0 +1,72 @@
+# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# compiled output
+dist
+tmp
+out-tsc
+*.tsbuildinfo
+.expo
+.expo-shared
+.next
+.turbo
+.svelte-kit
+.nuxt
+.output
+.vercel
+
+# dependencies
+node_modules
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# misc
+/.sass-cache
+/connect.lock
+/coverage
+/libpeerconnection.log
+npm-debug.log
+yarn-error.log
+testem.log
+/typings
+
+# System Files
+.DS_Store
+Thumbs.db
+
+.cursor/rules/nx-rules.mdc
+.github/instructions/nx.instructions.md
+
+# Replit
+.cache/
+.local/
+
+# Local Netlify folder
+.netlify
+
+# IrtyshDev CRM local development uploads
+/artifacts/irtyshdev-crm/backend/uploads/
+
+# AutoCraft 55 local development uploads
+/artifacts/autocraft55/backend/uploads/
+
+# ОмскСервис Про local-only database and uploads
+/artifacts/omsk-service-pro/backend/uploads/
+/artifacts/omsk-service-pro/backend/*.sqlite3
