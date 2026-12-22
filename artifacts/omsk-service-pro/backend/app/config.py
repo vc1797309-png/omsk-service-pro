@@ -26,8 +26,6 @@ def session_secret() -> str:
 def validate_production_config() -> None:
     if IS_PRODUCTION and not os.environ.get("DATABASE_URL"):
         raise RuntimeError("DATABASE_URL must point to PostgreSQL in production.")
-    if IS_PRODUCTION and DEMO_ENABLED and not DEMO_PASSWORD:
-        raise RuntimeError("Set DEMO_PASSWORD or disable OSP_DEMO_ENABLED in production.")
     storage_keys = ("S3_ENDPOINT_URL", "S3_BUCKET", "S3_ACCESS_KEY", "S3_SECRET_KEY")
     configured = [bool(os.environ.get(key)) for key in storage_keys]
     if any(configured) and not all(configured):

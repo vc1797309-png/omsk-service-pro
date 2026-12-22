@@ -9,11 +9,13 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import select
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from .config import IS_PRODUCTION, session_secret, validate_production_config
 from .database import Base, SessionLocal, database_is_ready, engine
+from .models import TeamMember
 from .routes import router
 
 
@@ -34,13 +36,22 @@ class SPAStaticFiles(StaticFiles):
             raise
 
 
-def _initialize_database() -> None:
+def _initialize_database(*, seed_if_empty: bool = False) -> None:
     Base.metadata.create_all(bind=engine)
-    if os.environ.get("OSP_SEED_DEMO", "true").lower() == "true":
+    should_seed = seed_if_empty or os.environ.get("OSP_SEED_DEMO", "true").lower() == "true"
+    if should_seed:
         from .seed import seed_demo
 
         with SessionLocal() as db:
+            if seed_if_empty and db.scalar(select(TeamMember.id).limit(1)) is not None:
+                logger.info("Production seed skipped because team members already exist.")
+                return
             seed_demo(db)
+
+
+def _auto_seed_production_database() -> None:
+    if IS_PRODUCTION and os.environ.get("OSP_AUTO_SEED", "false").lower() == "true":
+        _initialize_database(seed_if_empty=True)
 
 
 @asynccontextmanager
@@ -48,6 +59,8 @@ async def lifespan(_: FastAPI):
     validate_production_config()
     if not IS_PRODUCTION and os.environ.get("OSP_INIT_DB", "true").lower() == "true":
         _initialize_database()
+    else:
+        _auto_seed_production_database()
     yield
 
 

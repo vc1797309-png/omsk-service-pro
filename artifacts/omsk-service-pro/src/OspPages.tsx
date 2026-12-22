@@ -28,6 +28,7 @@ import {
   useGetOspOrderChecklist, useGetOspProfiles, useGetOspPublicOrder, useGetOspPublicProfiles,
   useGetOspDailyRoutePdf, useGetOspRetention, useGetOspRouteSheet, useGetOspSession, useGetOspTeam,
   useGetOspTodayRoute, useGetOspWarrantyPdf, useGetOspWaybillPdf, useGetOspWorkAct, useLoginOsp, useLogoutOsp,
+  useLoginOspDemo,
   useMarkOspOrderPayment, useUpdateOspOrder, useUpdateOspTeamMember,
   useUpdateOspOrderChecklist, useUpdateOspService, useUploadOspOrderPhoto,
 } from '@workspace/api-client-react';
@@ -91,6 +92,47 @@ const industryColors: Record<OspIndustry, [string, string]> = {
   windows: ['#5d668e', '#d9a878'], cargo: ['#a15436', '#e4b854'],
 };
 const omskDistricts = ['Центральный округ', 'Кировский округ', 'Советский округ', 'Октябрьский округ', 'Ленинский округ'];
+const storefrontShowcases: Record<string, {
+  beforeImage: string;
+  afterImage: string;
+  beforeAlt: string;
+  afterAlt: string;
+  beforeLabel: string;
+  afterLabel: string;
+}> = {
+  cleaning: {
+    beforeImage: 'images/cleaning-sofa-before.webp',
+    afterImage: 'images/cleaning-sofa-after.webp',
+    beforeAlt: 'Светлый диван до химчистки',
+    afterAlt: 'Светлый диван после химчистки',
+    beforeLabel: 'До химчистки',
+    afterLabel: 'После химчистки',
+  },
+  water: {
+    beforeImage: 'images/water-cooler-office.webp',
+    afterImage: 'images/water-delivery-door.webp',
+    beforeAlt: 'Кулер с прозрачной бутылированной водой 19 литров',
+    afterAlt: 'Доставка бутыли воды к двери квартиры',
+    beforeLabel: 'Вода 19 л',
+    afterLabel: 'Доставка к двери',
+  },
+  windows: {
+    beforeImage: 'images/windows-adjustment.webp',
+    afterImage: 'images/windows-ac-service.webp',
+    beforeAlt: 'Мастер регулирует фурнитуру пластикового окна',
+    afterAlt: 'Мастер обслуживает настенный кондиционер',
+    beforeLabel: 'Ремонт окна',
+    afterLabel: 'Уход за климатом',
+  },
+  cargo: {
+    beforeImage: 'images/cargo-unloading.webp',
+    afterImage: 'images/cargo-carrying.webp',
+    beforeAlt: 'Разгрузка строительных материалов из фургона',
+    afterAlt: 'Подъём коробок и строительных материалов в квартиру',
+    beforeLabel: 'Разгрузка',
+    afterLabel: 'Подъём в квартиру',
+  },
+};
 
 export function AppFrame({ children, profileSlug, onProfile }: { children: ReactNode; profileSlug: string; onProfile: (slug: string) => void }) {
   const [location] = useLocation();
@@ -231,6 +273,7 @@ export function Storefront() {
   if (isLoading) return <div className="min-h-[100dvh] bg-background p-5"><div className="mx-auto max-w-6xl"><Skeleton rows={6}/></div></div>;
   if (isError || !profile) return <main className="grid min-h-[100dvh] place-items-center bg-background"><div className="text-center"><CircleAlert className="mx-auto mb-3 text-destructive"/><p>Витрина временно недоступна</p><Button data-testid="button-retry-profiles" onClick={() => refetch()} className="mt-4">Повторить загрузку</Button></div></main>;
   const [primary, accent] = industryColors[profile.industry];
+  const showcase = storefrontShowcases[profile.slug] || storefrontShowcases[profile.industry] || storefrontShowcases.cleaning;
   const hasConfiguredPhone = Boolean(profile.phone && !profile.phone.includes("(000)"));
   return <div className="brand-skin min-h-[100dvh] bg-background" style={{ '--profile-color': profile.color || primary, '--profile-accent': profile.accentColor || accent } as CSSProperties}>
     <header className="relative z-10 mx-auto flex max-w-[1320px] items-center justify-between px-5 py-4 sm:px-8">
@@ -248,7 +291,7 @@ export function Storefront() {
         <div className="mt-10 grid max-w-lg grid-cols-3 border-t border-border pt-5"><div><b className="font-display text-xl">4</b><div className="mt-1 text-[10px] text-muted-foreground">направления услуг</div></div><div><b className="font-display text-xl">Омск</b><div className="mt-1 text-[10px] text-muted-foreground">и область</div></div><div><b className="font-display text-xl">Смета</b><div className="mt-1 text-[10px] text-muted-foreground">до начала работ</div></div></div>
       </div>
       <div className="relative order-1 min-h-[300px] overflow-hidden rounded-[28px] bg-muted sm:min-h-[440px] lg:order-2 lg:min-h-[570px]">
-        <img data-testid="img-storefront-hero" src={imageUrl(profile.heroImage || `images/hero-${profile.industry}.webp`)} alt={profile.name} className="absolute inset-0 size-full object-cover"/>
+        <img key={profile.slug} data-testid="img-storefront-hero" src={imageUrl(profile.heroImage || `images/hero-${profile.industry}.webp`)} alt={profile.name} className="absolute inset-0 size-full object-cover"/>
         <div className="absolute inset-0 bg-gradient-to-t from-[#17231ed1] via-transparent to-black/10"/>
         <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-card/90 px-3 py-2 text-[11px] font-bold backdrop-blur"><span className="size-2 rounded-full" style={{ background: profile.color || primary }}/>{industryNames[profile.industry]}</div>
         <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white sm:bottom-8 sm:left-8 sm:right-8"><div><div className="text-[10px] uppercase tracking-[.2em] text-white/70">Надёжная команда</div><div className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">Сделаем как для себя.</div></div><div className="hidden rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-semibold backdrop-blur sm:block">Омск и область</div></div>
@@ -292,9 +335,12 @@ export function Storefront() {
         </div>
       </div>
     </section>
-    <section className="mx-auto grid max-w-[1320px] gap-6 px-4 pb-12 sm:px-8 sm:pb-16 lg:grid-cols-[.7fr_1.3fr] lg:items-center">
-      <div><div className="text-[10px] font-bold uppercase tracking-[.2em] text-primary">Работа видна</div><h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-.04em]">Не обещания.<br/>Результат.</h2><p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">Фиксируем состояние до начала и показываем, что изменилось. Фотоотчёт остаётся в карточке заказа.</p><a href="#estimate" className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-primary">Записаться на услугу <ArrowRight size={14}/></a></div>
-      <div className="grid grid-cols-2 gap-3"><figure className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted"><img data-testid="img-report-before" src={`${BASE}images/report-before.webp`} alt="Объект до обслуживания" className="size-full object-cover"/><figcaption className="absolute bottom-3 left-3 rounded-full bg-card/90 px-3 py-1.5 text-[10px] font-bold">До работы</figcaption></figure><figure className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted"><img data-testid="img-report-after" src={`${BASE}images/report-after.webp`} alt="Объект после обслуживания" className="size-full object-cover"/><figcaption className="absolute bottom-3 left-3 rounded-full bg-card/90 px-3 py-1.5 text-[10px] font-bold">После работы</figcaption></figure></div>
+    <section key={profile.slug} className="mx-auto grid max-w-[1320px] gap-6 px-4 pb-12 sm:px-8 sm:pb-16 lg:grid-cols-[.7fr_1.3fr] lg:items-center">
+      <div><div className="text-[10px] font-bold uppercase tracking-[.2em] text-primary">Примеры по направлению</div><h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-.04em]">Работа по выбранному профилю.</h2><p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">Фотографии показывают услуги направления «{profile.name}». Переключите профиль выше — примеры работ обновятся вместе с витриной.</p><a href="#estimate" className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-primary">Записаться на услугу <ArrowRight size={14}/></a></div>
+      <div className="grid grid-cols-2 gap-3">
+        <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted"><img key={`${profile.slug}-before`} data-testid="img-report-before" src={imageUrl(showcase.beforeImage)} alt={showcase.beforeAlt} loading="lazy" className="size-full object-cover"/><figcaption className="absolute bottom-3 left-3 rounded-full bg-card/90 px-3 py-1.5 text-[10px] font-bold">{showcase.beforeLabel}</figcaption></figure>
+        <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted"><img key={`${profile.slug}-after`} data-testid="img-report-after" src={imageUrl(showcase.afterImage)} alt={showcase.afterAlt} loading="lazy" className="size-full object-cover"/><figcaption className="absolute bottom-3 left-3 rounded-full bg-card/90 px-3 py-1.5 text-[10px] font-bold">{showcase.afterLabel}</figcaption></figure>
+      </div>
     </section>
     <section id="about" className="bg-[#1e3433] py-12 text-[#f3f0e6] sm:py-16"><div className="mx-auto grid max-w-[1320px] gap-7 px-5 sm:px-8 md:grid-cols-[1fr_auto] md:items-end"><div><div className="text-[10px] font-bold uppercase tracking-[.2em] text-[#edbb5c]">Сервис, который держит слово</div><h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Знаем город. Бережём ваше время.</h2><p className="mt-3 max-w-xl text-sm leading-6 text-white/65">Своя команда, понятный график и оператор, который остаётся на связи. Работаем в центре, спальных районах и пригороде.</p></div><div className="flex flex-wrap gap-2">{['Понятная смета','Работа по записи','Фотоотчёт','Гарантия на работу'].map((x) => <span key={x} className="rounded-full border border-white/20 px-3 py-2 text-[11px]">{x}</span>)}</div></div></section>
     <footer className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 py-7 text-xs text-muted-foreground sm:px-8"><span>© {new Date().getFullYear()} {profile.name} · Омск</span><span>{profile.address}</span>{hasConfiguredPhone ? <a data-testid="link-storefront-phone" href={`tel:${profile.phone}`} className="font-bold text-foreground">{profile.phone}</a> : <a data-testid="link-storefront-phone" href="#estimate" className="font-bold text-foreground">Оставить заявку</a>}</footer>
@@ -303,23 +349,42 @@ export function Storefront() {
 
 export function LoginPage() {
   const { data: demo, isLoading: demoLoading, isError: demoError } = useGetOspDemoInfo();
-  const login = useLoginOsp(); const qc = useQueryClient(); const [, go] = useLocation();
+  const login = useLoginOsp();
+  const instantLogin = useLoginOspDemo();
+  const qc = useQueryClient();
+  const [, go] = useLocation();
   const [role, setRole] = useState<'admin' | 'dispatcher' | 'worker'>('dispatcher');
   const form = useForm({ defaultValues: { password: '' } });
-  const loginWithRole = (selectedRole: 'admin' | 'dispatcher' | 'worker', password: string) => login.mutate({ data: { role: selectedRole, password } }, { onSuccess: () => { qc.invalidateQueries({ queryKey: getGetOspSessionQueryKey() }); go(selectedRole === 'worker' ? '/map' : '/dashboard'); } });
+  const finishLogin = (selectedRole: 'admin' | 'dispatcher' | 'worker') => {
+    void qc.invalidateQueries({ queryKey: getGetOspSessionQueryKey() });
+    go(selectedRole === 'worker' ? '/map' : '/dashboard');
+  };
+  const loginWithRole = (selectedRole: 'admin' | 'dispatcher' | 'worker', password: string) => login.mutate(
+    { data: { role: selectedRole, password } },
+    { onSuccess: () => finishLogin(selectedRole) },
+  );
+  const loginWithDemoRole = (selectedRole: 'admin' | 'dispatcher' | 'worker') => instantLogin.mutate(
+    { data: { role: selectedRole } },
+    { onSuccess: () => finishLogin(selectedRole) },
+  );
   const submit = form.handleSubmit(({ password }) => loginWithRole(role, password));
   const demoRoles = demo?.roles || [
     { role: 'admin' as const, title: 'Администратор', name: 'Демо', email: 'demo-admin@omskservice.pro' },
     { role: 'dispatcher' as const, title: 'Диспетчер', name: 'Демо', email: 'demo-dispatch@omskservice.pro' },
     { role: 'worker' as const, title: 'Мастер', name: 'Демо', email: 'demo-worker@omskservice.pro' },
   ];
+  const quickLoginEnabled = demo?.enabled === true;
+  const loginPending = login.isPending || instantLogin.isPending;
+  const loginError = login.isError || instantLogin.isError;
   return <div className="grid min-h-[100dvh] bg-background lg:grid-cols-[1.05fr_.95fr]">
     <div className="relative hidden overflow-hidden bg-[#1e3433] p-12 text-[#f3f0e6] lg:flex lg:flex-col lg:justify-between"><div className="absolute -right-20 -top-20 size-[460px] rounded-full border border-white/10"/><div className="absolute -right-8 -top-8 size-[310px] rounded-full border border-white/10"/><Link href="/" className="relative flex items-center gap-3"><div className="grid size-10 place-items-center rounded-xl bg-[#edbb5c] text-[#1e3433]"><Activity/></div><b className="font-display text-lg">ОмскСервис Про</b></Link><div className="relative max-w-xl"><div className="mb-4 text-[10px] uppercase tracking-[.2em] text-[#edbb5c]">Диспетчерская на связи</div><h1 className="font-display text-5xl font-extrabold leading-[1.05] tracking-[-.05em]">Каждая заявка<br/>на своём месте.</h1><p className="mt-5 max-w-md text-sm leading-6 text-white/65">Один рабочий экран для четырёх направлений сервиса. Заказ, команда и маршрут — без лишних переключений.</p><div className="mt-8 flex gap-2">{Object.entries(industryNames).map(([k,v]) => <span key={k} className="rounded-full border border-white/20 px-3 py-2 text-[10px]">{v}</span>)}</div></div><div className="relative text-xs text-white/45">Омск · операционная система локальных услуг</div></div>
     <div className="flex items-center justify-center px-5 py-10"><div className="w-full max-w-[420px]"><Link href="/" className="mb-10 inline-flex items-center gap-2 text-xs font-bold text-muted-foreground lg:hidden"><Activity size={17}/>ОмскСервис Про</Link><div className="mb-8"><div className="text-[10px] font-bold uppercase tracking-[.2em] text-primary">Вход сотрудников</div><h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight">Добрый день.</h2><p className="mt-2 text-sm text-muted-foreground">Войдите под своей рабочей ролью.</p></div>
       <div className="mb-3 flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[.16em] text-muted-foreground">Быстрый вход по роли</span>{demoLoading&&<span className="text-[10px] text-muted-foreground">Загружаем роли…</span>}</div>
-      <div className="mb-5 grid gap-2">{demoRoles.map((r) => <button aria-label={`${demo?.showPassword && demo.passwordHint ? 'Войти как' : 'Выбрать роль'}: ${r.title}, ${r.email}`} data-testid={`button-demo-role-${r.role}`} key={r.role} onClick={() => { setRole(r.role); if (demo?.showPassword && demo.passwordHint) { form.setValue('password', demo.passwordHint); loginWithRole(r.role, demo.passwordHint); } }} className={`flex w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors ${role === r.role ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted'}`}><span className={`grid size-8 shrink-0 place-items-center rounded-lg text-xs font-extrabold ${role === r.role ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'}`}>{r.name.slice(0,1)}</span><span className="min-w-0 flex-1"><b className={`block text-xs ${role === r.role ? 'text-primary' : ''}`}>{r.title}</b><span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{r.email}</span></span><span className="text-[10px] font-bold text-primary">{demo?.showPassword && demo.passwordHint ? 'Войти' : role === r.role ? 'Выбрана' : 'Выбрать'}</span></button>)}</div>
-      {demoError && <p role="status" className="mb-3 text-xs text-muted-foreground">Не удалось получить список демо-ролей. Выберите роль и введите пароль вручную.</p>}
-      <Form {...form}><form onSubmit={submit} className="space-y-4"><FormField control={form.control} name="password" rules={{ required: 'Введите пароль' }} render={({ field }) => <FormItem><FormLabel>Пароль для демо-доступа</FormLabel><FormControl><Input data-testid="input-login-password" autoComplete="current-password" type="password" placeholder={demo?.passwordHint || 'Пароль'} {...field}/></FormControl><FormMessage/></FormItem>}/>{login.isError && <p className="text-sm text-destructive">Не удалось войти. Проверьте пароль и повторите попытку.</p>}<Button data-testid="button-login-submit" disabled={login.isPending} className="h-12 w-full">{login.isPending ? 'Входим…' : 'Войти в систему'} <ArrowRight size={15}/></Button></form></Form>
+      <div className="mb-5 grid gap-2">{demoRoles.map((r) => <button aria-label={`${quickLoginEnabled ? 'Войти как' : 'Выбрать роль'}: ${r.title}, ${r.email}`} data-testid={`button-demo-role-${r.role}`} key={r.role} disabled={loginPending} onClick={() => { setRole(r.role); if (quickLoginEnabled) loginWithDemoRole(r.role); }} className={`flex w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors disabled:opacity-60 ${role === r.role ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted'}`}><span className={`grid size-8 shrink-0 place-items-center rounded-lg text-xs font-extrabold ${role === r.role ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'}`}>{r.name.slice(0,1)}</span><span className="min-w-0 flex-1"><b className={`block text-xs ${role === r.role ? 'text-primary' : ''}`}>{r.title}</b><span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{r.email}</span></span><span className="text-[10px] font-bold text-primary">{quickLoginEnabled ? (loginPending && role === r.role ? 'Входим…' : 'Войти') : role === r.role ? 'Выбрана' : 'Выбрать'}</span></button>)}</div>
+      {quickLoginEnabled && <p className="mb-3 text-xs text-muted-foreground">Нажмите нужную роль для мгновенного демо-входа.</p>}
+      {demoError && <p role="status" className="mb-3 text-xs text-muted-foreground">Не удалось получить настройки демо-входа. Ниже доступен вход по паролю.</p>}
+      {loginError && <p role="alert" className="mb-3 text-sm text-destructive">Не удалось войти. Повторите попытку или проверьте пароль.</p>}
+      {!quickLoginEnabled && !demoLoading && <Form {...form}><form onSubmit={submit} className="space-y-4"><FormField control={form.control} name="password" rules={{ required: 'Введите пароль' }} render={({ field }) => <FormItem><FormLabel>Пароль для демо-доступа</FormLabel><FormControl><Input data-testid="input-login-password" autoComplete="current-password" type="password" placeholder={demo?.passwordHint || 'Пароль'} {...field}/></FormControl><FormMessage/></FormItem>}/><Button data-testid="button-login-submit" disabled={loginPending} className="h-12 w-full">{loginPending ? 'Входим…' : 'Войти в систему'} <ArrowRight size={15}/></Button></form></Form>}
       <p className="mt-6 text-center text-xs text-muted-foreground">Доступ предоставляется сотрудникам сервисных команд.</p><Link href="/" className="mt-8 block text-center text-xs font-bold text-primary">← На главную</Link>
     </div></div>
   </div>;

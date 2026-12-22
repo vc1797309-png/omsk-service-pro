@@ -42,6 +42,7 @@ from .schemas import (
     ChecklistUpdate,
     CalculationInput,
     CustomerInput,
+    DemoLoginInput,
     InventoryMovementInput,
     LoginInput,
     OrderInput,
@@ -53,6 +54,7 @@ from .schemas import (
 )
 from .security import (
     authenticate,
+    authenticate_demo_role,
     demo_info,
     new_tracking_token,
     require_roles,
@@ -128,6 +130,14 @@ def get_demo_info() -> dict[str, Any]:
 @router.post("/auth/login")
 def login(payload: LoginInput, request: Request) -> dict[str, Any]:
     user = authenticate(payload.role, payload.password)
+    request.session.clear()
+    request.session["osp_user"] = user
+    return {"authenticated": True, "user": user}
+
+
+@router.post("/auth/demo-login")
+def demo_login(payload: DemoLoginInput, request: Request) -> dict[str, Any]:
+    user = authenticate_demo_role(payload.role)
     request.session.clear()
     request.session["osp_user"] = user
     return {"authenticated": True, "user": user}
@@ -500,7 +510,25 @@ def get_order_photo(
     request: Request,
     db: Session = Depends(get_db),
 ) -> Response:
-    photo = db.get(OrderPhoto, photoId)
+    photo = _authorized_order_photo(photoId, token, request, db)
+    return _photo_response(photo)
+
+
+@router.get("/uploads/{photoId}/{token}")
+def get_local_order_photo(
+    photoId: int,
+    token: str,
+    request: Request,
+    db: Session = Depends(get_db),
+) -> Response:
+    photo = _authorized_order_photo(photoId, token, request, db)
+    if photo.storage_backend != "local":
+        raise HTTPException(status_code=404, detail="Локальная фотография не найдена.")
+    return _photo_response(photo)
+
+
+def _authorized_order_photo(photo_id: int, token: str, request: Request, db: Session) -> OrderPhoto:
+    photo = db.get(OrderPhoto, photo_id)
     if not photo:
         raise HTTPException(status_code=404, detail="Фотография не найдена.")
     order = _order_or_404(db, photo.order_id)
@@ -509,6 +537,10 @@ def get_order_photo(
         _ensure_order_access(db, user, order)
     elif not photo_access_token_matches(order, token):
         raise HTTPException(status_code=404, detail="Ссылка на фотографию недействительна.")
+    return photo
+
+
+def _photo_response(photo: OrderPhoto) -> Response:
     try:
         content, stored_type = read_upload(photo.storage_backend, photo.storage_key)
     except (FileNotFoundError, RuntimeError) as error:

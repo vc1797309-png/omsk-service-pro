@@ -120,6 +120,7 @@ import type {
   OspCustomerInput,
   OspDashboard,
   OspDemoInfo,
+  OspDemoLoginInput,
   OspEstimate,
   OspInventoryItem,
   OspInventoryMovementInput,
@@ -7627,6 +7628,94 @@ export const useLoginOsp = <TError = ErrorType<ErrorEnvelope>,
       return useMutation(getLoginOspMutationOptions(options), queryClient);
     }
 
+export const getLoginOspDemoUrl = () => {
+
+
+
+
+  return `/api/omskservice/auth/demo-login`
+}
+
+/**
+ * @summary Sign in to an enabled demo role without a password
+ */
+export const loginOspDemo = async (ospDemoLoginInput: OspDemoLoginInput, options?: Parameters<typeof customFetch>[1]): Promise<OspSession> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<OspSession>(getLoginOspDemoUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(ospDemoLoginInput)
+  }
+);}
+
+
+
+
+
+export const getLoginOspDemoMutationKey = () => ['loginOspDemo'] as const;
+
+export const getLoginOspDemoMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof loginOspDemo>>, TError,LoginOspDemoMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof loginOspDemo>>, TError,LoginOspDemoMutationVariables, TContext> => {
+
+const mutationKey = getLoginOspDemoMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof loginOspDemo>>, LoginOspDemoMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  loginOspDemo(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LoginOspDemoMutationResult = NonNullable<Awaited<ReturnType<typeof loginOspDemo>>>
+    export type LoginOspDemoMutationBody = BodyType<OspDemoLoginInput>
+    export type LoginOspDemoMutationError = ErrorType<ErrorEnvelope>
+    export type LoginOspDemoMutationVariables = {data: BodyType<OspDemoLoginInput>}
+
+    /**
+ * @summary Sign in to an enabled demo role without a password
+ */
+export const useLoginOspDemo = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof loginOspDemo>>, TError,LoginOspDemoMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof loginOspDemo>>,
+        TError,
+        LoginOspDemoMutationVariables,
+        TContext
+      > => {
+      return useMutation(getLoginOspDemoMutationOptions(options), queryClient);
+    }
+
 export const getLogoutOspUrl = () => {
 
 
@@ -9425,6 +9514,115 @@ export function useGetOspFile<TData = Awaited<ReturnType<typeof getOspFile>>, TE
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetOspFileQueryOptions(photoId,token,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetOspLocalUploadUrl = (photoId: number,
+    token: string,) => {
+
+
+
+
+  return `/api/omskservice/uploads/${photoId}/${token}`
+}
+
+/**
+ * @summary Read an uploaded order photo from local storage
+ */
+export const getOspLocalUpload = async (photoId: number,
+    token: string, options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetOspLocalUploadUrl(photoId,token),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetOspLocalUploadQueryKey = (photoId: number,
+    token: string,) => {
+    return [
+    `/api/omskservice/uploads/${photoId}/${token}`
+    ] as const;
+    }
+
+
+export const getGetOspLocalUploadQueryOptions = <TData = Awaited<ReturnType<typeof getOspLocalUpload>>, TError = ErrorType<ErrorEnvelope>>(photoId: number,
+    token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOspLocalUpload>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetOspLocalUploadQueryKey(photoId,token);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getOspLocalUpload>>> = ({ signal }) => getOspLocalUpload(photoId,token, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: photoId !== null && photoId !== undefined && token !== null && token !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getOspLocalUpload>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetOspLocalUploadQueryResult = NonNullable<Awaited<ReturnType<typeof getOspLocalUpload>>>
+export type GetOspLocalUploadQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetOspLocalUpload<TData = Awaited<ReturnType<typeof getOspLocalUpload>>, TError = ErrorType<ErrorEnvelope>>(
+ photoId: number,
+    token: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOspLocalUpload>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getOspLocalUpload>>,
+          TError,
+          Awaited<ReturnType<typeof getOspLocalUpload>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetOspLocalUpload<TData = Awaited<ReturnType<typeof getOspLocalUpload>>, TError = ErrorType<ErrorEnvelope>>(
+ photoId: number,
+    token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOspLocalUpload>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getOspLocalUpload>>,
+          TError,
+          Awaited<ReturnType<typeof getOspLocalUpload>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetOspLocalUpload<TData = Awaited<ReturnType<typeof getOspLocalUpload>>, TError = ErrorType<ErrorEnvelope>>(
+ photoId: number,
+    token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOspLocalUpload>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Read an uploaded order photo from local storage
+ */
+
+export function useGetOspLocalUpload<TData = Awaited<ReturnType<typeof getOspLocalUpload>>, TError = ErrorType<ErrorEnvelope>>(
+ photoId: number,
+    token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOspLocalUpload>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetOspLocalUploadQueryOptions(photoId,token,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

@@ -7,9 +7,6 @@ from typing import BinaryIO
 import boto3
 from botocore.exceptions import BotoCoreError, ClientError
 
-from .config import IS_PRODUCTION
-
-
 UPLOAD_ROOT = Path(os.environ.get("UPLOAD_DIR", Path(__file__).resolve().parent.parent / "uploads"))
 S3_ENV_KEYS = ("S3_ENDPOINT_URL", "S3_BUCKET", "S3_ACCESS_KEY", "S3_SECRET_KEY")
 
@@ -21,8 +18,6 @@ def configured_backend() -> str:
     if any(configured):
         missing = ", ".join(key for key, value in zip(S3_ENV_KEYS, configured) if not value)
         raise RuntimeError(f"Incomplete S3 configuration; missing: {missing}.")
-    if IS_PRODUCTION:
-        raise RuntimeError("S3 storage must be configured for production uploads.")
     return "local"
 
 

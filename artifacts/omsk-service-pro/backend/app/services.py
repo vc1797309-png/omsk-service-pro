@@ -98,7 +98,8 @@ def photo_dict(photo: OrderPhoto, tracker_token: str | None = None) -> dict[str,
     url = signed_read_url(photo.storage_key) if photo.storage_backend == "s3" else None
     if not url:
         file_token = tracker_token or STAFF_FILE_TOKEN
-        url = f"/api/omskservice/files/{photo.id}/{file_token}"
+        route = "uploads" if photo.storage_backend == "local" else "files"
+        url = f"/api/omskservice/{route}/{photo.id}/{file_token}"
     return {
         "id": photo.id,
         "orderId": photo.order_id,

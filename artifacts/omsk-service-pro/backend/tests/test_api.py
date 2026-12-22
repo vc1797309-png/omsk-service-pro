@@ -29,6 +29,22 @@ def test_public_profiles_and_server_estimate(client):
     assert result.json()["total"] == 42 * service["basePrice"]
 
 
+def test_demo_quick_login_for_each_role(client):
+    for role in ("admin", "dispatcher", "worker"):
+        response = client.post("/api/omskservice/auth/demo-login", json={"role": role})
+        assert response.status_code == 200
+        assert response.json()["user"]["role"] == role
+        client.post("/api/omskservice/auth/logout")
+
+
+def test_demo_quick_login_is_disabled_with_demo_flag(client, monkeypatch):
+    from app import security
+
+    monkeypatch.setattr(security, "DEMO_ENABLED", False)
+    response = client.post("/api/omskservice/auth/demo-login", json={"role": "admin"})
+    assert response.status_code == 403
+
+
 def test_industry_calculators_include_profile_specific_options(client):
     profiles = client.get("/api/omskservice/public/profiles").json()
     by_slug = {profile["slug"]: profile for profile in profiles}
@@ -198,6 +214,7 @@ def test_authenticated_order_photos_and_all_pdf_templates(client):
     )
     assert photo_response.status_code == 201
     photo = photo_response.json()
+    assert photo["url"].startswith("/api/omskservice/uploads/")
     image_response = client.get(photo["url"])
     assert image_response.status_code == 200
     assert image_response.content.startswith(b"\x89PNG")

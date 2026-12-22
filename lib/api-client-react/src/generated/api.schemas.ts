@@ -1593,6 +1593,10 @@ export interface OspLoginInput {
   password: string;
 }
 
+export interface OspDemoLoginInput {
+  role: OspRole;
+}
+
 export interface OspCalculatorField {
   key: string;
   label: string;

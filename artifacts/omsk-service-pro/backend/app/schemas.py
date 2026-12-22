@@ -21,6 +21,10 @@ class LoginInput(StrictInput):
     password: str = Field(min_length=1, max_length=120)
 
 
+class DemoLoginInput(StrictInput):
+    role: Role
+
+
 class CalculationParameters(BaseModel):
     quantity: float = Field(default=1, ge=0, le=10000)
     area: float = Field(default=0, ge=0, le=10000)

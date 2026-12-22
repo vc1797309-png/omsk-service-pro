@@ -80,6 +80,14 @@ def authenticate(role: str, password: str) -> dict[str, str]:
     return {"role": role, **ROLE_USERS[role]}
 
 
+def authenticate_demo_role(role: str) -> dict[str, str]:
+    if not DEMO_ENABLED:
+        raise HTTPException(status_code=403, detail="Демо-вход отключён.")
+    if role not in ROLE_USERS:
+        raise HTTPException(status_code=400, detail="Неизвестная демо-роль.")
+    return {"role": role, **ROLE_USERS[role]}
+
+
 def token_digest(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
