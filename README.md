@@ -174,8 +174,6 @@ Backend проверяет расширение, заявленный MIME-ти�
 ## API и клиент
 
 Сгенерированные хуки и типы React Query сохранены в `lib/api-client-react`. Репозиторий содержит исходники ОмскСервис Про и файлы, необходимые для его сборки.
-sh
-```
 
 Базовые маршруты:
 
@@ -200,7 +198,6 @@ sh
 ## Проверки
 
 ```sh
-pnpm --filter @workspace/api-spec run codegen
 pnpm --filter @workspace/omsk-service-pro run typecheck
 PORT=8080 BASE_PATH=/ pnpm --filter @workspace/omsk-service-pro run build
 python -m compileall -q artifacts/omsk-service-pro/backend/app artifacts/omsk-service-pro/backend/tests
