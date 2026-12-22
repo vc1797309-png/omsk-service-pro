@@ -11,6 +11,9 @@ RUN pnpm install --filter @workspace/omsk-service-pro... --frozen-lockfile
 COPY artifacts/omsk-service-pro ./artifacts/omsk-service-pro
 COPY lib/api-client-react ./lib/api-client-react
 COPY tsconfig.base.json ./tsconfig.base.json
+ARG PUBLIC_APP_URL
+ARG SITE_URL
+ENV PUBLIC_APP_URL=${PUBLIC_APP_URL} SITE_URL=${SITE_URL}
 RUN PORT=8080 BASE_PATH=/ pnpm --filter @workspace/omsk-service-pro run build
 
 FROM python:3.11-slim AS app

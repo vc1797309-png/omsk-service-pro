@@ -83,6 +83,33 @@ import type {
   DashboardSummary,
   DealInput,
   DealUpdate,
+  DeliveryCalculationInput,
+  DeliveryContainerBalance,
+  DeliveryContainerMovementInput,
+  DeliveryCourierRoute,
+  DeliveryDashboard,
+  DeliveryDispatch,
+  DeliveryEstimate,
+  DeliveryFinanceSummary,
+  DeliveryLoginInput,
+  DeliveryOrder,
+  DeliveryOrderDetail,
+  DeliveryOrderInput,
+  DeliveryOrderUpdate,
+  DeliveryPayment,
+  DeliveryPaymentInput,
+  DeliveryProof,
+  DeliveryProofInput,
+  DeliveryPublicOrderInput,
+  DeliveryPublicOrderReceipt,
+  DeliveryPublicSummary,
+  DeliveryPublicTracking,
+  DeliveryRetentionItem,
+  DeliverySession,
+  DeliverySettlement,
+  DeliveryShiftCloseInput,
+  DeliveryStatusUpdate,
+  DeliveryTariff,
   DemoLoginInput,
   EditorStatus,
   ErrorEnvelope,
@@ -94,6 +121,11 @@ import type {
   GetAutoCraftWorkOrdersParams,
   GetCrmAnalyticsParams,
   GetCrmPropertiesParams,
+  GetDeliveryContainersParams,
+  GetDeliveryDashboardParams,
+  GetDeliveryDispatchParams,
+  GetDeliveryOrdersParams,
+  GetDeliveryTariffsParams,
   GetMaterialsParams,
   GetOspActivitiesParams,
   GetOspAnalyticsParams,
@@ -11023,6 +11055,2779 @@ export function useGetOspPublicOrder<TData = Awaited<ReturnType<typeof getOspPub
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetOspPublicOrderQueryOptions(token,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetDeliveryHealthUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/health`
+}
+
+/**
+ * @summary Check the delivery service health
+ */
+export const getDeliveryHealth = async ( options?: Parameters<typeof customFetch>[1]): Promise<HealthStatus> => {
+
+  return customFetch<HealthStatus>(getGetDeliveryHealthUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryHealthQueryKey = () => {
+    return [
+    `/api/omskdelivery/health`
+    ] as const;
+    }
+
+
+export const getGetDeliveryHealthQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryHealth>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryHealth>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryHealthQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryHealth>>> = ({ signal }) => getDeliveryHealth({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryHealth>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryHealthQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryHealth>>>
+export type GetDeliveryHealthQueryError = ErrorType<unknown>
+
+
+export function useGetDeliveryHealth<TData = Awaited<ReturnType<typeof getDeliveryHealth>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryHealth>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryHealth>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryHealth>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryHealth<TData = Awaited<ReturnType<typeof getDeliveryHealth>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryHealth>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryHealth>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryHealth>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryHealth<TData = Awaited<ReturnType<typeof getDeliveryHealth>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryHealth>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Check the delivery service health
+ */
+
+export function useGetDeliveryHealth<TData = Awaited<ReturnType<typeof getDeliveryHealth>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryHealth>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryHealthQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetDeliverySessionUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/auth/session`
+}
+
+/**
+ * @summary Get the current delivery staff session
+ */
+export const getDeliverySession = async ( options?: Parameters<typeof customFetch>[1]): Promise<DeliverySession> => {
+
+  return customFetch<DeliverySession>(getGetDeliverySessionUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliverySessionQueryKey = () => {
+    return [
+    `/api/omskdelivery/auth/session`
+    ] as const;
+    }
+
+
+export const getGetDeliverySessionQueryOptions = <TData = Awaited<ReturnType<typeof getDeliverySession>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliverySession>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliverySessionQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliverySession>>> = ({ signal }) => getDeliverySession({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliverySession>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliverySessionQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliverySession>>>
+export type GetDeliverySessionQueryError = ErrorType<unknown>
+
+
+export function useGetDeliverySession<TData = Awaited<ReturnType<typeof getDeliverySession>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliverySession>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliverySession>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliverySession>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliverySession<TData = Awaited<ReturnType<typeof getDeliverySession>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliverySession>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliverySession>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliverySession>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliverySession<TData = Awaited<ReturnType<typeof getDeliverySession>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliverySession>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get the current delivery staff session
+ */
+
+export function useGetDeliverySession<TData = Awaited<ReturnType<typeof getDeliverySession>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliverySession>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliverySessionQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getLoginDeliveryUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/auth/login`
+}
+
+/**
+ * @summary Sign in to a delivery staff role
+ */
+export const loginDelivery = async (deliveryLoginInput: DeliveryLoginInput, options?: Parameters<typeof customFetch>[1]): Promise<DeliverySession> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<DeliverySession>(getLoginDeliveryUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deliveryLoginInput)
+  }
+);}
+
+
+
+
+
+export const getLoginDeliveryMutationKey = () => ['loginDelivery'] as const;
+
+export const getLoginDeliveryMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof loginDelivery>>, TError,LoginDeliveryMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof loginDelivery>>, TError,LoginDeliveryMutationVariables, TContext> => {
+
+const mutationKey = getLoginDeliveryMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof loginDelivery>>, LoginDeliveryMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  loginDelivery(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LoginDeliveryMutationResult = NonNullable<Awaited<ReturnType<typeof loginDelivery>>>
+    export type LoginDeliveryMutationBody = BodyType<DeliveryLoginInput>
+    export type LoginDeliveryMutationError = ErrorType<ErrorEnvelope>
+    export type LoginDeliveryMutationVariables = {data: BodyType<DeliveryLoginInput>}
+
+    /**
+ * @summary Sign in to a delivery staff role
+ */
+export const useLoginDelivery = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof loginDelivery>>, TError,LoginDeliveryMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof loginDelivery>>,
+        TError,
+        LoginDeliveryMutationVariables,
+        TContext
+      > => {
+      return useMutation(getLoginDeliveryMutationOptions(options), queryClient);
+    }
+
+export const getLogoutDeliveryUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/auth/logout`
+}
+
+/**
+ * @summary End the current delivery staff session
+ */
+export const logoutDelivery = async ( options?: Parameters<typeof customFetch>[1]): Promise<OkResponse> => {
+
+  return customFetch<OkResponse>(getLogoutDeliveryUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getLogoutDeliveryMutationKey = () => ['logoutDelivery'] as const;
+
+export const getLogoutDeliveryMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logoutDelivery>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof logoutDelivery>>, TError,void, TContext> => {
+
+const mutationKey = getLogoutDeliveryMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof logoutDelivery>>, void> = () => {
+
+
+          return  logoutDelivery(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LogoutDeliveryMutationResult = NonNullable<Awaited<ReturnType<typeof logoutDelivery>>>
+
+    export type LogoutDeliveryMutationError = ErrorType<unknown>
+
+
+    /**
+ * @summary End the current delivery staff session
+ */
+export const useLogoutDelivery = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logoutDelivery>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof logoutDelivery>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getLogoutDeliveryMutationOptions(options), queryClient);
+    }
+
+export const getGetDeliveryPublicSummaryUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/public/summary`
+}
+
+/**
+ * @summary Get public delivery service information
+ */
+export const getDeliveryPublicSummary = async ( options?: Parameters<typeof customFetch>[1]): Promise<DeliveryPublicSummary> => {
+
+  return customFetch<DeliveryPublicSummary>(getGetDeliveryPublicSummaryUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryPublicSummaryQueryKey = () => {
+    return [
+    `/api/omskdelivery/public/summary`
+    ] as const;
+    }
+
+
+export const getGetDeliveryPublicSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryPublicSummary>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryPublicSummaryQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryPublicSummary>>> = ({ signal }) => getDeliveryPublicSummary({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryPublicSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryPublicSummary>>>
+export type GetDeliveryPublicSummaryQueryError = ErrorType<unknown>
+
+
+export function useGetDeliveryPublicSummary<TData = Awaited<ReturnType<typeof getDeliveryPublicSummary>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicSummary>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryPublicSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryPublicSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryPublicSummary<TData = Awaited<ReturnType<typeof getDeliveryPublicSummary>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicSummary>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryPublicSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryPublicSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryPublicSummary<TData = Awaited<ReturnType<typeof getDeliveryPublicSummary>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get public delivery service information
+ */
+
+export function useGetDeliveryPublicSummary<TData = Awaited<ReturnType<typeof getDeliveryPublicSummary>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryPublicSummaryQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetDeliveryTariffsUrl = (params?: GetDeliveryTariffsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/omskdelivery/public/tariffs?${stringifiedParams}` : `/api/omskdelivery/public/tariffs`
+}
+
+/**
+ * @summary Get the public delivery tariff by district
+ */
+export const getDeliveryTariffs = async (params?: GetDeliveryTariffsParams, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryTariff[]> => {
+
+  return customFetch<DeliveryTariff[]>(getGetDeliveryTariffsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryTariffsQueryKey = (params?: GetDeliveryTariffsParams,) => {
+    return [
+    `/api/omskdelivery/public/tariffs`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetDeliveryTariffsQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryTariffs>>, TError = ErrorType<unknown>>(params?: GetDeliveryTariffsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryTariffs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryTariffsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryTariffs>>> = ({ signal }) => getDeliveryTariffs(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryTariffs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryTariffsQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryTariffs>>>
+export type GetDeliveryTariffsQueryError = ErrorType<unknown>
+
+
+export function useGetDeliveryTariffs<TData = Awaited<ReturnType<typeof getDeliveryTariffs>>, TError = ErrorType<unknown>>(
+ params: undefined |  GetDeliveryTariffsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryTariffs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryTariffs>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryTariffs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryTariffs<TData = Awaited<ReturnType<typeof getDeliveryTariffs>>, TError = ErrorType<unknown>>(
+ params?: GetDeliveryTariffsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryTariffs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryTariffs>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryTariffs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryTariffs<TData = Awaited<ReturnType<typeof getDeliveryTariffs>>, TError = ErrorType<unknown>>(
+ params?: GetDeliveryTariffsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryTariffs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get the public delivery tariff by district
+ */
+
+export function useGetDeliveryTariffs<TData = Awaited<ReturnType<typeof getDeliveryTariffs>>, TError = ErrorType<unknown>>(
+ params?: GetDeliveryTariffsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryTariffs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryTariffsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCalculateDeliveryUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/public/calculate`
+}
+
+/**
+ * @summary Calculate delivery price by district and cargo
+ */
+export const calculateDelivery = async (deliveryCalculationInput: DeliveryCalculationInput, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryEstimate> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<DeliveryEstimate>(getCalculateDeliveryUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deliveryCalculationInput)
+  }
+);}
+
+
+
+
+
+export const getCalculateDeliveryMutationKey = () => ['calculateDelivery'] as const;
+
+export const getCalculateDeliveryMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof calculateDelivery>>, TError,CalculateDeliveryMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof calculateDelivery>>, TError,CalculateDeliveryMutationVariables, TContext> => {
+
+const mutationKey = getCalculateDeliveryMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof calculateDelivery>>, CalculateDeliveryMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  calculateDelivery(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CalculateDeliveryMutationResult = NonNullable<Awaited<ReturnType<typeof calculateDelivery>>>
+    export type CalculateDeliveryMutationBody = BodyType<DeliveryCalculationInput>
+    export type CalculateDeliveryMutationError = ErrorType<unknown>
+    export type CalculateDeliveryMutationVariables = {data: BodyType<DeliveryCalculationInput>}
+
+    /**
+ * @summary Calculate delivery price by district and cargo
+ */
+export const useCalculateDelivery = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof calculateDelivery>>, TError,CalculateDeliveryMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof calculateDelivery>>,
+        TError,
+        CalculateDeliveryMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCalculateDeliveryMutationOptions(options), queryClient);
+    }
+
+export const getCreateDeliveryPublicOrderUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/public/orders`
+}
+
+/**
+ * @summary Create a delivery request from the public calculator
+ */
+export const createDeliveryPublicOrder = async (deliveryPublicOrderInput: DeliveryPublicOrderInput, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryPublicOrderReceipt> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<DeliveryPublicOrderReceipt>(getCreateDeliveryPublicOrderUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deliveryPublicOrderInput)
+  }
+);}
+
+
+
+
+
+export const getCreateDeliveryPublicOrderMutationKey = () => ['createDeliveryPublicOrder'] as const;
+
+export const getCreateDeliveryPublicOrderMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createDeliveryPublicOrder>>, TError,CreateDeliveryPublicOrderMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createDeliveryPublicOrder>>, TError,CreateDeliveryPublicOrderMutationVariables, TContext> => {
+
+const mutationKey = getCreateDeliveryPublicOrderMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createDeliveryPublicOrder>>, CreateDeliveryPublicOrderMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createDeliveryPublicOrder(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateDeliveryPublicOrderMutationResult = NonNullable<Awaited<ReturnType<typeof createDeliveryPublicOrder>>>
+    export type CreateDeliveryPublicOrderMutationBody = BodyType<DeliveryPublicOrderInput>
+    export type CreateDeliveryPublicOrderMutationError = ErrorType<ErrorEnvelope>
+    export type CreateDeliveryPublicOrderMutationVariables = {data: BodyType<DeliveryPublicOrderInput>}
+
+    /**
+ * @summary Create a delivery request from the public calculator
+ */
+export const useCreateDeliveryPublicOrder = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createDeliveryPublicOrder>>, TError,CreateDeliveryPublicOrderMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createDeliveryPublicOrder>>,
+        TError,
+        CreateDeliveryPublicOrderMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateDeliveryPublicOrderMutationOptions(options), queryClient);
+    }
+
+export const getGetDeliveryPublicTrackingUrl = (trackingNumber: string,) => {
+
+
+
+
+  return `/api/omskdelivery/public/track/${trackingNumber}`
+}
+
+/**
+ * @summary Read customer-safe delivery progress
+ */
+export const getDeliveryPublicTracking = async (trackingNumber: string, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryPublicTracking> => {
+
+  return customFetch<DeliveryPublicTracking>(getGetDeliveryPublicTrackingUrl(trackingNumber),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryPublicTrackingQueryKey = (trackingNumber: string,) => {
+    return [
+    `/api/omskdelivery/public/track/${trackingNumber}`
+    ] as const;
+    }
+
+
+export const getGetDeliveryPublicTrackingQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryPublicTracking>>, TError = ErrorType<ErrorEnvelope>>(trackingNumber: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicTracking>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryPublicTrackingQueryKey(trackingNumber);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryPublicTracking>>> = ({ signal }) => getDeliveryPublicTracking(trackingNumber, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: trackingNumber !== null && trackingNumber !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicTracking>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryPublicTrackingQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryPublicTracking>>>
+export type GetDeliveryPublicTrackingQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryPublicTracking<TData = Awaited<ReturnType<typeof getDeliveryPublicTracking>>, TError = ErrorType<ErrorEnvelope>>(
+ trackingNumber: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicTracking>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryPublicTracking>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryPublicTracking>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryPublicTracking<TData = Awaited<ReturnType<typeof getDeliveryPublicTracking>>, TError = ErrorType<ErrorEnvelope>>(
+ trackingNumber: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicTracking>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryPublicTracking>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryPublicTracking>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryPublicTracking<TData = Awaited<ReturnType<typeof getDeliveryPublicTracking>>, TError = ErrorType<ErrorEnvelope>>(
+ trackingNumber: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicTracking>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Read customer-safe delivery progress
+ */
+
+export function useGetDeliveryPublicTracking<TData = Awaited<ReturnType<typeof getDeliveryPublicTracking>>, TError = ErrorType<ErrorEnvelope>>(
+ trackingNumber: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicTracking>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryPublicTrackingQueryOptions(trackingNumber,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetDeliveryPublicProofUrl = (trackingNumber: string,) => {
+
+
+
+
+  return `/api/omskdelivery/public/track/${trackingNumber}/proof`
+}
+
+/**
+ * @summary Read delivery proof after the order is delivered
+ */
+export const getDeliveryPublicProof = async (trackingNumber: string, options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetDeliveryPublicProofUrl(trackingNumber),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryPublicProofQueryKey = (trackingNumber: string,) => {
+    return [
+    `/api/omskdelivery/public/track/${trackingNumber}/proof`
+    ] as const;
+    }
+
+
+export const getGetDeliveryPublicProofQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryPublicProof>>, TError = ErrorType<ErrorEnvelope>>(trackingNumber: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicProof>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryPublicProofQueryKey(trackingNumber);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryPublicProof>>> = ({ signal }) => getDeliveryPublicProof(trackingNumber, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: trackingNumber !== null && trackingNumber !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicProof>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryPublicProofQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryPublicProof>>>
+export type GetDeliveryPublicProofQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryPublicProof<TData = Awaited<ReturnType<typeof getDeliveryPublicProof>>, TError = ErrorType<ErrorEnvelope>>(
+ trackingNumber: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicProof>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryPublicProof>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryPublicProof>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryPublicProof<TData = Awaited<ReturnType<typeof getDeliveryPublicProof>>, TError = ErrorType<ErrorEnvelope>>(
+ trackingNumber: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicProof>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryPublicProof>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryPublicProof>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryPublicProof<TData = Awaited<ReturnType<typeof getDeliveryPublicProof>>, TError = ErrorType<ErrorEnvelope>>(
+ trackingNumber: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicProof>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Read delivery proof after the order is delivered
+ */
+
+export function useGetDeliveryPublicProof<TData = Awaited<ReturnType<typeof getDeliveryPublicProof>>, TError = ErrorType<ErrorEnvelope>>(
+ trackingNumber: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryPublicProof>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryPublicProofQueryOptions(trackingNumber,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetDeliveryDashboardUrl = (params?: GetDeliveryDashboardParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/omskdelivery/dashboard?${stringifiedParams}` : `/api/omskdelivery/dashboard`
+}
+
+/**
+ * @summary Get owner and dispatcher delivery and SLA metrics
+ */
+export const getDeliveryDashboard = async (params?: GetDeliveryDashboardParams, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryDashboard> => {
+
+  return customFetch<DeliveryDashboard>(getGetDeliveryDashboardUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryDashboardQueryKey = (params?: GetDeliveryDashboardParams,) => {
+    return [
+    `/api/omskdelivery/dashboard`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetDeliveryDashboardQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryDashboard>>, TError = ErrorType<ErrorEnvelope>>(params?: GetDeliveryDashboardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDashboard>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryDashboardQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryDashboard>>> = ({ signal }) => getDeliveryDashboard(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDashboard>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryDashboardQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryDashboard>>>
+export type GetDeliveryDashboardQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryDashboard<TData = Awaited<ReturnType<typeof getDeliveryDashboard>>, TError = ErrorType<ErrorEnvelope>>(
+ params: undefined |  GetDeliveryDashboardParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDashboard>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryDashboard>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryDashboard>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryDashboard<TData = Awaited<ReturnType<typeof getDeliveryDashboard>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryDashboardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDashboard>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryDashboard>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryDashboard>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryDashboard<TData = Awaited<ReturnType<typeof getDeliveryDashboard>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryDashboardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDashboard>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get owner and dispatcher delivery and SLA metrics
+ */
+
+export function useGetDeliveryDashboard<TData = Awaited<ReturnType<typeof getDeliveryDashboard>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryDashboardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDashboard>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryDashboardQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetDeliveryDispatchUrl = (params?: GetDeliveryDispatchParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/omskdelivery/dispatch?${stringifiedParams}` : `/api/omskdelivery/dispatch`
+}
+
+/**
+ * @summary Get dispatch orders, drivers and map coordinates
+ */
+export const getDeliveryDispatch = async (params?: GetDeliveryDispatchParams, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryDispatch> => {
+
+  return customFetch<DeliveryDispatch>(getGetDeliveryDispatchUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryDispatchQueryKey = (params?: GetDeliveryDispatchParams,) => {
+    return [
+    `/api/omskdelivery/dispatch`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetDeliveryDispatchQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryDispatch>>, TError = ErrorType<ErrorEnvelope>>(params?: GetDeliveryDispatchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDispatch>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryDispatchQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryDispatch>>> = ({ signal }) => getDeliveryDispatch(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDispatch>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryDispatchQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryDispatch>>>
+export type GetDeliveryDispatchQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryDispatch<TData = Awaited<ReturnType<typeof getDeliveryDispatch>>, TError = ErrorType<ErrorEnvelope>>(
+ params: undefined |  GetDeliveryDispatchParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDispatch>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryDispatch>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryDispatch>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryDispatch<TData = Awaited<ReturnType<typeof getDeliveryDispatch>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryDispatchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDispatch>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryDispatch>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryDispatch>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryDispatch<TData = Awaited<ReturnType<typeof getDeliveryDispatch>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryDispatchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDispatch>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get dispatch orders, drivers and map coordinates
+ */
+
+export function useGetDeliveryDispatch<TData = Awaited<ReturnType<typeof getDeliveryDispatch>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryDispatchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryDispatch>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryDispatchQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetDeliveryOrdersUrl = (params?: GetDeliveryOrdersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/omskdelivery/orders?${stringifiedParams}` : `/api/omskdelivery/orders`
+}
+
+/**
+ * @summary Search delivery orders
+ */
+export const getDeliveryOrders = async (params?: GetDeliveryOrdersParams, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryOrder[]> => {
+
+  return customFetch<DeliveryOrder[]>(getGetDeliveryOrdersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryOrdersQueryKey = (params?: GetDeliveryOrdersParams,) => {
+    return [
+    `/api/omskdelivery/orders`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetDeliveryOrdersQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryOrders>>, TError = ErrorType<ErrorEnvelope>>(params?: GetDeliveryOrdersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrders>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryOrdersQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryOrders>>> = ({ signal }) => getDeliveryOrders(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrders>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryOrdersQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryOrders>>>
+export type GetDeliveryOrdersQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryOrders<TData = Awaited<ReturnType<typeof getDeliveryOrders>>, TError = ErrorType<ErrorEnvelope>>(
+ params: undefined |  GetDeliveryOrdersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrders>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryOrders>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryOrders>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryOrders<TData = Awaited<ReturnType<typeof getDeliveryOrders>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryOrdersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrders>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryOrders>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryOrders>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryOrders<TData = Awaited<ReturnType<typeof getDeliveryOrders>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryOrdersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrders>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Search delivery orders
+ */
+
+export function useGetDeliveryOrders<TData = Awaited<ReturnType<typeof getDeliveryOrders>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryOrdersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrders>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryOrdersQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateDeliveryOrderUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/orders`
+}
+
+/**
+ * @summary Create an order from the dispatch office
+ */
+export const createDeliveryOrder = async (deliveryOrderInput: DeliveryOrderInput, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryOrder> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<DeliveryOrder>(getCreateDeliveryOrderUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deliveryOrderInput)
+  }
+);}
+
+
+
+
+
+export const getCreateDeliveryOrderMutationKey = () => ['createDeliveryOrder'] as const;
+
+export const getCreateDeliveryOrderMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createDeliveryOrder>>, TError,CreateDeliveryOrderMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createDeliveryOrder>>, TError,CreateDeliveryOrderMutationVariables, TContext> => {
+
+const mutationKey = getCreateDeliveryOrderMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createDeliveryOrder>>, CreateDeliveryOrderMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createDeliveryOrder(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateDeliveryOrderMutationResult = NonNullable<Awaited<ReturnType<typeof createDeliveryOrder>>>
+    export type CreateDeliveryOrderMutationBody = BodyType<DeliveryOrderInput>
+    export type CreateDeliveryOrderMutationError = ErrorType<ErrorEnvelope>
+    export type CreateDeliveryOrderMutationVariables = {data: BodyType<DeliveryOrderInput>}
+
+    /**
+ * @summary Create an order from the dispatch office
+ */
+export const useCreateDeliveryOrder = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createDeliveryOrder>>, TError,CreateDeliveryOrderMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createDeliveryOrder>>,
+        TError,
+        CreateDeliveryOrderMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateDeliveryOrderMutationOptions(options), queryClient);
+    }
+
+export const getGetDeliveryOrderUrl = (orderId: number,) => {
+
+
+
+
+  return `/api/omskdelivery/orders/${orderId}`
+}
+
+/**
+ * @summary Get an order with its timeline, payments and photos
+ */
+export const getDeliveryOrder = async (orderId: number, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryOrderDetail> => {
+
+  return customFetch<DeliveryOrderDetail>(getGetDeliveryOrderUrl(orderId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryOrderQueryKey = (orderId: number,) => {
+    return [
+    `/api/omskdelivery/orders/${orderId}`
+    ] as const;
+    }
+
+
+export const getGetDeliveryOrderQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryOrder>>, TError = ErrorType<ErrorEnvelope>>(orderId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrder>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryOrderQueryKey(orderId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryOrder>>> = ({ signal }) => getDeliveryOrder(orderId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: orderId !== null && orderId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrder>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryOrderQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryOrder>>>
+export type GetDeliveryOrderQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryOrder<TData = Awaited<ReturnType<typeof getDeliveryOrder>>, TError = ErrorType<ErrorEnvelope>>(
+ orderId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrder>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryOrder>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryOrder>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryOrder<TData = Awaited<ReturnType<typeof getDeliveryOrder>>, TError = ErrorType<ErrorEnvelope>>(
+ orderId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrder>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryOrder>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryOrder>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryOrder<TData = Awaited<ReturnType<typeof getDeliveryOrder>>, TError = ErrorType<ErrorEnvelope>>(
+ orderId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrder>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get an order with its timeline, payments and photos
+ */
+
+export function useGetDeliveryOrder<TData = Awaited<ReturnType<typeof getDeliveryOrder>>, TError = ErrorType<ErrorEnvelope>>(
+ orderId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryOrder>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryOrderQueryOptions(orderId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUpdateDeliveryOrderUrl = (orderId: number,) => {
+
+
+
+
+  return `/api/omskdelivery/orders/${orderId}`
+}
+
+/**
+ * @summary Update assignment, time window or route position
+ */
+export const updateDeliveryOrder = async (orderId: number,
+    deliveryOrderUpdate: DeliveryOrderUpdate, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryOrder> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<DeliveryOrder>(getUpdateDeliveryOrderUrl(orderId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deliveryOrderUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateDeliveryOrderMutationKey = () => ['updateDeliveryOrder'] as const;
+
+export const getUpdateDeliveryOrderMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateDeliveryOrder>>, TError,UpdateDeliveryOrderMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateDeliveryOrder>>, TError,UpdateDeliveryOrderMutationVariables, TContext> => {
+
+const mutationKey = getUpdateDeliveryOrderMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateDeliveryOrder>>, UpdateDeliveryOrderMutationVariables> = (props) => {
+          const {orderId,data} = props ?? {};
+
+          return  updateDeliveryOrder(orderId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateDeliveryOrderMutationResult = NonNullable<Awaited<ReturnType<typeof updateDeliveryOrder>>>
+    export type UpdateDeliveryOrderMutationBody = BodyType<DeliveryOrderUpdate>
+    export type UpdateDeliveryOrderMutationError = ErrorType<ErrorEnvelope>
+    export type UpdateDeliveryOrderMutationVariables = {orderId: number;data: BodyType<DeliveryOrderUpdate>}
+
+    /**
+ * @summary Update assignment, time window or route position
+ */
+export const useUpdateDeliveryOrder = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateDeliveryOrder>>, TError,UpdateDeliveryOrderMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateDeliveryOrder>>,
+        TError,
+        UpdateDeliveryOrderMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateDeliveryOrderMutationOptions(options), queryClient);
+    }
+
+export const getUpdateDeliveryOrderStatusUrl = (orderId: number,) => {
+
+
+
+
+  return `/api/omskdelivery/orders/${orderId}/status`
+}
+
+/**
+ * @summary Change order status from the courier workspace
+ */
+export const updateDeliveryOrderStatus = async (orderId: number,
+    deliveryStatusUpdate: DeliveryStatusUpdate, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryOrder> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<DeliveryOrder>(getUpdateDeliveryOrderStatusUrl(orderId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deliveryStatusUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateDeliveryOrderStatusMutationKey = () => ['updateDeliveryOrderStatus'] as const;
+
+export const getUpdateDeliveryOrderStatusMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateDeliveryOrderStatus>>, TError,UpdateDeliveryOrderStatusMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateDeliveryOrderStatus>>, TError,UpdateDeliveryOrderStatusMutationVariables, TContext> => {
+
+const mutationKey = getUpdateDeliveryOrderStatusMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateDeliveryOrderStatus>>, UpdateDeliveryOrderStatusMutationVariables> = (props) => {
+          const {orderId,data} = props ?? {};
+
+          return  updateDeliveryOrderStatus(orderId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateDeliveryOrderStatusMutationResult = NonNullable<Awaited<ReturnType<typeof updateDeliveryOrderStatus>>>
+    export type UpdateDeliveryOrderStatusMutationBody = BodyType<DeliveryStatusUpdate>
+    export type UpdateDeliveryOrderStatusMutationError = ErrorType<ErrorEnvelope>
+    export type UpdateDeliveryOrderStatusMutationVariables = {orderId: number;data: BodyType<DeliveryStatusUpdate>}
+
+    /**
+ * @summary Change order status from the courier workspace
+ */
+export const useUpdateDeliveryOrderStatus = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateDeliveryOrderStatus>>, TError,UpdateDeliveryOrderStatusMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateDeliveryOrderStatus>>,
+        TError,
+        UpdateDeliveryOrderStatusMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateDeliveryOrderStatusMutationOptions(options), queryClient);
+    }
+
+export const getRecordDeliveryPaymentUrl = (orderId: number,) => {
+
+
+
+
+  return `/api/omskdelivery/orders/${orderId}/payment`
+}
+
+/**
+ * @summary Record customer payment collected by a courier
+ */
+export const recordDeliveryPayment = async (orderId: number,
+    deliveryPaymentInput: DeliveryPaymentInput, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryPayment> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<DeliveryPayment>(getRecordDeliveryPaymentUrl(orderId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deliveryPaymentInput)
+  }
+);}
+
+
+
+
+
+export const getRecordDeliveryPaymentMutationKey = () => ['recordDeliveryPayment'] as const;
+
+export const getRecordDeliveryPaymentMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordDeliveryPayment>>, TError,RecordDeliveryPaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof recordDeliveryPayment>>, TError,RecordDeliveryPaymentMutationVariables, TContext> => {
+
+const mutationKey = getRecordDeliveryPaymentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recordDeliveryPayment>>, RecordDeliveryPaymentMutationVariables> = (props) => {
+          const {orderId,data} = props ?? {};
+
+          return  recordDeliveryPayment(orderId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RecordDeliveryPaymentMutationResult = NonNullable<Awaited<ReturnType<typeof recordDeliveryPayment>>>
+    export type RecordDeliveryPaymentMutationBody = BodyType<DeliveryPaymentInput>
+    export type RecordDeliveryPaymentMutationError = ErrorType<ErrorEnvelope>
+    export type RecordDeliveryPaymentMutationVariables = {orderId: number;data: BodyType<DeliveryPaymentInput>}
+
+    /**
+ * @summary Record customer payment collected by a courier
+ */
+export const useRecordDeliveryPayment = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordDeliveryPayment>>, TError,RecordDeliveryPaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof recordDeliveryPayment>>,
+        TError,
+        RecordDeliveryPaymentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRecordDeliveryPaymentMutationOptions(options), queryClient);
+    }
+
+export const getGetDeliveryStaffProofUrl = (orderId: number,) => {
+
+
+
+
+  return `/api/omskdelivery/orders/${orderId}/proof`
+}
+
+/**
+ * @summary Read a proof image for an authorized order
+ */
+export const getDeliveryStaffProof = async (orderId: number, options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetDeliveryStaffProofUrl(orderId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryStaffProofQueryKey = (orderId: number,) => {
+    return [
+    `/api/omskdelivery/orders/${orderId}/proof`
+    ] as const;
+    }
+
+
+export const getGetDeliveryStaffProofQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryStaffProof>>, TError = ErrorType<ErrorEnvelope>>(orderId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryStaffProof>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryStaffProofQueryKey(orderId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryStaffProof>>> = ({ signal }) => getDeliveryStaffProof(orderId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: orderId !== null && orderId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryStaffProof>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryStaffProofQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryStaffProof>>>
+export type GetDeliveryStaffProofQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryStaffProof<TData = Awaited<ReturnType<typeof getDeliveryStaffProof>>, TError = ErrorType<ErrorEnvelope>>(
+ orderId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryStaffProof>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryStaffProof>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryStaffProof>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryStaffProof<TData = Awaited<ReturnType<typeof getDeliveryStaffProof>>, TError = ErrorType<ErrorEnvelope>>(
+ orderId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryStaffProof>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryStaffProof>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryStaffProof>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryStaffProof<TData = Awaited<ReturnType<typeof getDeliveryStaffProof>>, TError = ErrorType<ErrorEnvelope>>(
+ orderId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryStaffProof>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Read a proof image for an authorized order
+ */
+
+export function useGetDeliveryStaffProof<TData = Awaited<ReturnType<typeof getDeliveryStaffProof>>, TError = ErrorType<ErrorEnvelope>>(
+ orderId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryStaffProof>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryStaffProofQueryOptions(orderId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUploadDeliveryProofUrl = (orderId: number,) => {
+
+
+
+
+  return `/api/omskdelivery/orders/${orderId}/proof`
+}
+
+/**
+ * @summary Upload a delivery proof image up to 8 MB
+ */
+export const uploadDeliveryProof = async (orderId: number,
+    deliveryProofInput: DeliveryProofInput, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryProof> => {
+    const formData = new FormData();
+formData.append(`file`, deliveryProofInput.file);
+
+  return customFetch<DeliveryProof>(getUploadDeliveryProofUrl(orderId),
+  {
+    ...options,
+    method: 'POST'
+    ,
+    body: formData
+  }
+);}
+
+
+
+
+
+export const getUploadDeliveryProofMutationKey = () => ['uploadDeliveryProof'] as const;
+
+export const getUploadDeliveryProofMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadDeliveryProof>>, TError,UploadDeliveryProofMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof uploadDeliveryProof>>, TError,UploadDeliveryProofMutationVariables, TContext> => {
+
+const mutationKey = getUploadDeliveryProofMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof uploadDeliveryProof>>, UploadDeliveryProofMutationVariables> = (props) => {
+          const {orderId,data} = props ?? {};
+
+          return  uploadDeliveryProof(orderId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UploadDeliveryProofMutationResult = NonNullable<Awaited<ReturnType<typeof uploadDeliveryProof>>>
+    export type UploadDeliveryProofMutationBody = BodyType<DeliveryProofInput>
+    export type UploadDeliveryProofMutationError = ErrorType<ErrorEnvelope>
+    export type UploadDeliveryProofMutationVariables = {orderId: number;data: BodyType<DeliveryProofInput>}
+
+    /**
+ * @summary Upload a delivery proof image up to 8 MB
+ */
+export const useUploadDeliveryProof = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadDeliveryProof>>, TError,UploadDeliveryProofMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof uploadDeliveryProof>>,
+        TError,
+        UploadDeliveryProofMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUploadDeliveryProofMutationOptions(options), queryClient);
+    }
+
+export const getRepeatDeliveryOrderUrl = (orderId: number,) => {
+
+
+
+
+  return `/api/omskdelivery/orders/${orderId}/repeat`
+}
+
+/**
+ * @summary Create a repeat order from a previous delivery
+ */
+export const repeatDeliveryOrder = async (orderId: number, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryOrder> => {
+
+  return customFetch<DeliveryOrder>(getRepeatDeliveryOrderUrl(orderId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRepeatDeliveryOrderMutationKey = () => ['repeatDeliveryOrder'] as const;
+
+export const getRepeatDeliveryOrderMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof repeatDeliveryOrder>>, TError,RepeatDeliveryOrderMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof repeatDeliveryOrder>>, TError,RepeatDeliveryOrderMutationVariables, TContext> => {
+
+const mutationKey = getRepeatDeliveryOrderMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof repeatDeliveryOrder>>, RepeatDeliveryOrderMutationVariables> = (props) => {
+          const {orderId} = props ?? {};
+
+          return  repeatDeliveryOrder(orderId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RepeatDeliveryOrderMutationResult = NonNullable<Awaited<ReturnType<typeof repeatDeliveryOrder>>>
+
+    export type RepeatDeliveryOrderMutationError = ErrorType<ErrorEnvelope>
+    export type RepeatDeliveryOrderMutationVariables = {orderId: number}
+
+    /**
+ * @summary Create a repeat order from a previous delivery
+ */
+export const useRepeatDeliveryOrder = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof repeatDeliveryOrder>>, TError,RepeatDeliveryOrderMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof repeatDeliveryOrder>>,
+        TError,
+        RepeatDeliveryOrderMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRepeatDeliveryOrderMutationOptions(options), queryClient);
+    }
+
+export const getGetDeliveryCourierRouteUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/courier/route`
+}
+
+/**
+ * @summary Get the current courier's ordered route
+ */
+export const getDeliveryCourierRoute = async ( options?: Parameters<typeof customFetch>[1]): Promise<DeliveryCourierRoute> => {
+
+  return customFetch<DeliveryCourierRoute>(getGetDeliveryCourierRouteUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryCourierRouteQueryKey = () => {
+    return [
+    `/api/omskdelivery/courier/route`
+    ] as const;
+    }
+
+
+export const getGetDeliveryCourierRouteQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryCourierRoute>>, TError = ErrorType<ErrorEnvelope>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryCourierRoute>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryCourierRouteQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryCourierRoute>>> = ({ signal }) => getDeliveryCourierRoute({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryCourierRoute>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryCourierRouteQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryCourierRoute>>>
+export type GetDeliveryCourierRouteQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryCourierRoute<TData = Awaited<ReturnType<typeof getDeliveryCourierRoute>>, TError = ErrorType<ErrorEnvelope>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryCourierRoute>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryCourierRoute>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryCourierRoute>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryCourierRoute<TData = Awaited<ReturnType<typeof getDeliveryCourierRoute>>, TError = ErrorType<ErrorEnvelope>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryCourierRoute>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryCourierRoute>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryCourierRoute>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryCourierRoute<TData = Awaited<ReturnType<typeof getDeliveryCourierRoute>>, TError = ErrorType<ErrorEnvelope>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryCourierRoute>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get the current courier's ordered route
+ */
+
+export function useGetDeliveryCourierRoute<TData = Awaited<ReturnType<typeof getDeliveryCourierRoute>>, TError = ErrorType<ErrorEnvelope>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryCourierRoute>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryCourierRouteQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetDeliveryReconciliationUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/finance/reconciliation`
+}
+
+/**
+ * @summary Get courier cash and payment reconciliation
+ */
+export const getDeliveryReconciliation = async ( options?: Parameters<typeof customFetch>[1]): Promise<DeliveryFinanceSummary> => {
+
+  return customFetch<DeliveryFinanceSummary>(getGetDeliveryReconciliationUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryReconciliationQueryKey = () => {
+    return [
+    `/api/omskdelivery/finance/reconciliation`
+    ] as const;
+    }
+
+
+export const getGetDeliveryReconciliationQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryReconciliation>>, TError = ErrorType<ErrorEnvelope>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryReconciliation>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryReconciliationQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryReconciliation>>> = ({ signal }) => getDeliveryReconciliation({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryReconciliation>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryReconciliationQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryReconciliation>>>
+export type GetDeliveryReconciliationQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryReconciliation<TData = Awaited<ReturnType<typeof getDeliveryReconciliation>>, TError = ErrorType<ErrorEnvelope>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryReconciliation>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryReconciliation>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryReconciliation>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryReconciliation<TData = Awaited<ReturnType<typeof getDeliveryReconciliation>>, TError = ErrorType<ErrorEnvelope>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryReconciliation>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryReconciliation>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryReconciliation>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryReconciliation<TData = Awaited<ReturnType<typeof getDeliveryReconciliation>>, TError = ErrorType<ErrorEnvelope>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryReconciliation>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get courier cash and payment reconciliation
+ */
+
+export function useGetDeliveryReconciliation<TData = Awaited<ReturnType<typeof getDeliveryReconciliation>>, TError = ErrorType<ErrorEnvelope>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryReconciliation>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryReconciliationQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCloseDeliveryShiftUrl = (driverId: number,) => {
+
+
+
+
+  return `/api/omskdelivery/finance/reconciliation/${driverId}/close`
+}
+
+/**
+ * @summary Close a courier shift and record cash handover
+ */
+export const closeDeliveryShift = async (driverId: number,
+    deliveryShiftCloseInput: DeliveryShiftCloseInput, options?: Parameters<typeof customFetch>[1]): Promise<DeliverySettlement> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<DeliverySettlement>(getCloseDeliveryShiftUrl(driverId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deliveryShiftCloseInput)
+  }
+);}
+
+
+
+
+
+export const getCloseDeliveryShiftMutationKey = () => ['closeDeliveryShift'] as const;
+
+export const getCloseDeliveryShiftMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof closeDeliveryShift>>, TError,CloseDeliveryShiftMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof closeDeliveryShift>>, TError,CloseDeliveryShiftMutationVariables, TContext> => {
+
+const mutationKey = getCloseDeliveryShiftMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof closeDeliveryShift>>, CloseDeliveryShiftMutationVariables> = (props) => {
+          const {driverId,data} = props ?? {};
+
+          return  closeDeliveryShift(driverId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CloseDeliveryShiftMutationResult = NonNullable<Awaited<ReturnType<typeof closeDeliveryShift>>>
+    export type CloseDeliveryShiftMutationBody = BodyType<DeliveryShiftCloseInput>
+    export type CloseDeliveryShiftMutationError = ErrorType<ErrorEnvelope>
+    export type CloseDeliveryShiftMutationVariables = {driverId: number;data: BodyType<DeliveryShiftCloseInput>}
+
+    /**
+ * @summary Close a courier shift and record cash handover
+ */
+export const useCloseDeliveryShift = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof closeDeliveryShift>>, TError,CloseDeliveryShiftMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof closeDeliveryShift>>,
+        TError,
+        CloseDeliveryShiftMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCloseDeliveryShiftMutationOptions(options), queryClient);
+    }
+
+export const getGetDeliveryContainersUrl = (params?: GetDeliveryContainersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/omskdelivery/containers?${stringifiedParams}` : `/api/omskdelivery/containers`
+}
+
+/**
+ * @summary List customer debts for returnable containers
+ */
+export const getDeliveryContainers = async (params?: GetDeliveryContainersParams, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryContainerBalance[]> => {
+
+  return customFetch<DeliveryContainerBalance[]>(getGetDeliveryContainersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryContainersQueryKey = (params?: GetDeliveryContainersParams,) => {
+    return [
+    `/api/omskdelivery/containers`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetDeliveryContainersQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryContainers>>, TError = ErrorType<ErrorEnvelope>>(params?: GetDeliveryContainersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryContainers>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryContainersQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryContainers>>> = ({ signal }) => getDeliveryContainers(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryContainers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryContainersQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryContainers>>>
+export type GetDeliveryContainersQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryContainers<TData = Awaited<ReturnType<typeof getDeliveryContainers>>, TError = ErrorType<ErrorEnvelope>>(
+ params: undefined |  GetDeliveryContainersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryContainers>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryContainers>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryContainers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryContainers<TData = Awaited<ReturnType<typeof getDeliveryContainers>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryContainersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryContainers>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryContainers>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryContainers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryContainers<TData = Awaited<ReturnType<typeof getDeliveryContainers>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryContainersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryContainers>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List customer debts for returnable containers
+ */
+
+export function useGetDeliveryContainers<TData = Awaited<ReturnType<typeof getDeliveryContainers>>, TError = ErrorType<ErrorEnvelope>>(
+ params?: GetDeliveryContainersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryContainers>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryContainersQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateDeliveryContainerMovementUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/containers/movements`
+}
+
+/**
+ * @summary Record containers issued or returned at a delivery
+ */
+export const createDeliveryContainerMovement = async (deliveryContainerMovementInput: DeliveryContainerMovementInput, options?: Parameters<typeof customFetch>[1]): Promise<DeliveryContainerBalance> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<DeliveryContainerBalance>(getCreateDeliveryContainerMovementUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deliveryContainerMovementInput)
+  }
+);}
+
+
+
+
+
+export const getCreateDeliveryContainerMovementMutationKey = () => ['createDeliveryContainerMovement'] as const;
+
+export const getCreateDeliveryContainerMovementMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createDeliveryContainerMovement>>, TError,CreateDeliveryContainerMovementMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createDeliveryContainerMovement>>, TError,CreateDeliveryContainerMovementMutationVariables, TContext> => {
+
+const mutationKey = getCreateDeliveryContainerMovementMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createDeliveryContainerMovement>>, CreateDeliveryContainerMovementMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createDeliveryContainerMovement(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateDeliveryContainerMovementMutationResult = NonNullable<Awaited<ReturnType<typeof createDeliveryContainerMovement>>>
+    export type CreateDeliveryContainerMovementMutationBody = BodyType<DeliveryContainerMovementInput>
+    export type CreateDeliveryContainerMovementMutationError = ErrorType<ErrorEnvelope>
+    export type CreateDeliveryContainerMovementMutationVariables = {data: BodyType<DeliveryContainerMovementInput>}
+
+    /**
+ * @summary Record containers issued or returned at a delivery
+ */
+export const useCreateDeliveryContainerMovement = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createDeliveryContainerMovement>>, TError,CreateDeliveryContainerMovementMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createDeliveryContainerMovement>>,
+        TError,
+        CreateDeliveryContainerMovementMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateDeliveryContainerMovementMutationOptions(options), queryClient);
+    }
+
+export const getGetDeliveryRetentionUrl = () => {
+
+
+
+
+  return `/api/omskdelivery/retention`
+}
+
+/**
+ * @summary Find customers due for a repeat delivery
+ */
+export const getDeliveryRetention = async ( options?: Parameters<typeof customFetch>[1]): Promise<DeliveryRetentionItem[]> => {
+
+  return customFetch<DeliveryRetentionItem[]>(getGetDeliveryRetentionUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryRetentionQueryKey = () => {
+    return [
+    `/api/omskdelivery/retention`
+    ] as const;
+    }
+
+
+export const getGetDeliveryRetentionQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryRetention>>, TError = ErrorType<ErrorEnvelope>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRetention>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryRetentionQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryRetention>>> = ({ signal }) => getDeliveryRetention({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRetention>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryRetentionQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryRetention>>>
+export type GetDeliveryRetentionQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryRetention<TData = Awaited<ReturnType<typeof getDeliveryRetention>>, TError = ErrorType<ErrorEnvelope>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRetention>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryRetention>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryRetention>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryRetention<TData = Awaited<ReturnType<typeof getDeliveryRetention>>, TError = ErrorType<ErrorEnvelope>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRetention>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryRetention>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryRetention>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryRetention<TData = Awaited<ReturnType<typeof getDeliveryRetention>>, TError = ErrorType<ErrorEnvelope>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRetention>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Find customers due for a repeat delivery
+ */
+
+export function useGetDeliveryRetention<TData = Awaited<ReturnType<typeof getDeliveryRetention>>, TError = ErrorType<ErrorEnvelope>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRetention>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryRetentionQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetDeliveryRouteSheetUrl = (driverId: number,) => {
+
+
+
+
+  return `/api/omskdelivery/drivers/${driverId}/route-sheet.pdf`
+}
+
+/**
+ * @summary Generate a Russian-language courier route sheet
+ */
+export const getDeliveryRouteSheet = async (driverId: number, options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetDeliveryRouteSheetUrl(driverId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryRouteSheetQueryKey = (driverId: number,) => {
+    return [
+    `/api/omskdelivery/drivers/${driverId}/route-sheet.pdf`
+    ] as const;
+    }
+
+
+export const getGetDeliveryRouteSheetQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryRouteSheet>>, TError = ErrorType<ErrorEnvelope>>(driverId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRouteSheet>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryRouteSheetQueryKey(driverId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryRouteSheet>>> = ({ signal }) => getDeliveryRouteSheet(driverId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: driverId !== null && driverId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRouteSheet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryRouteSheetQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryRouteSheet>>>
+export type GetDeliveryRouteSheetQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryRouteSheet<TData = Awaited<ReturnType<typeof getDeliveryRouteSheet>>, TError = ErrorType<ErrorEnvelope>>(
+ driverId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRouteSheet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryRouteSheet>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryRouteSheet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryRouteSheet<TData = Awaited<ReturnType<typeof getDeliveryRouteSheet>>, TError = ErrorType<ErrorEnvelope>>(
+ driverId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRouteSheet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryRouteSheet>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryRouteSheet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryRouteSheet<TData = Awaited<ReturnType<typeof getDeliveryRouteSheet>>, TError = ErrorType<ErrorEnvelope>>(
+ driverId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRouteSheet>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Generate a Russian-language courier route sheet
+ */
+
+export function useGetDeliveryRouteSheet<TData = Awaited<ReturnType<typeof getDeliveryRouteSheet>>, TError = ErrorType<ErrorEnvelope>>(
+ driverId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryRouteSheet>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryRouteSheetQueryOptions(driverId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetDeliveryWaybillUrl = (driverId: number,) => {
+
+
+
+
+  return `/api/omskdelivery/drivers/${driverId}/waybill.pdf`
+}
+
+/**
+ * @summary Generate a Russian-language transport waybill
+ */
+export const getDeliveryWaybill = async (driverId: number, options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetDeliveryWaybillUrl(driverId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDeliveryWaybillQueryKey = (driverId: number,) => {
+    return [
+    `/api/omskdelivery/drivers/${driverId}/waybill.pdf`
+    ] as const;
+    }
+
+
+export const getGetDeliveryWaybillQueryOptions = <TData = Awaited<ReturnType<typeof getDeliveryWaybill>>, TError = ErrorType<ErrorEnvelope>>(driverId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryWaybill>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDeliveryWaybillQueryKey(driverId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeliveryWaybill>>> = ({ signal }) => getDeliveryWaybill(driverId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: driverId !== null && driverId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeliveryWaybill>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDeliveryWaybillQueryResult = NonNullable<Awaited<ReturnType<typeof getDeliveryWaybill>>>
+export type GetDeliveryWaybillQueryError = ErrorType<ErrorEnvelope>
+
+
+export function useGetDeliveryWaybill<TData = Awaited<ReturnType<typeof getDeliveryWaybill>>, TError = ErrorType<ErrorEnvelope>>(
+ driverId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryWaybill>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryWaybill>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryWaybill>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryWaybill<TData = Awaited<ReturnType<typeof getDeliveryWaybill>>, TError = ErrorType<ErrorEnvelope>>(
+ driverId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryWaybill>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDeliveryWaybill>>,
+          TError,
+          Awaited<ReturnType<typeof getDeliveryWaybill>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDeliveryWaybill<TData = Awaited<ReturnType<typeof getDeliveryWaybill>>, TError = ErrorType<ErrorEnvelope>>(
+ driverId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryWaybill>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Generate a Russian-language transport waybill
+ */
+
+export function useGetDeliveryWaybill<TData = Awaited<ReturnType<typeof getDeliveryWaybill>>, TError = ErrorType<ErrorEnvelope>>(
+ driverId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeliveryWaybill>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDeliveryWaybillQueryOptions(driverId,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

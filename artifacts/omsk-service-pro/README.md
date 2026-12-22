@@ -235,3 +235,7 @@ GitHub Actions workflow `.github/workflows/omsk-service-pro.yml` проверя�
 4. Настройте TLS, резервное копирование базы и наблюдение за `/health`.
 
 Для любой площадки используйте внешний PostgreSQL и постоянное объектное хранилище. Не рассчитывайте на файлы внутри контейнера как на долговременное хранилище.
+
+### Публичное SEO
+
+Перед production-сборкой задайте `PUBLIC_APP_URL` или `SITE_URL` с публичным HTTPS-адресом приложения. Vite сформирует абсолютные canonical/Open Graph-ссылки, `robots.txt` и `sitemap.xml`; без переменной sitemap намеренно остаётся без выдуманного домена. При контейнерной сборке передайте URL в build stage через `--build-arg PUBLIC_APP_URL=...` или `--build-arg SITE_URL=...`.
